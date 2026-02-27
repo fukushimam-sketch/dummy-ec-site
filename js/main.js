@@ -7,16 +7,16 @@
 // 商品データ
 // ============================================================
 const PRODUCTS = [
-  { id: 1,  name: 'オックスフォードシャツ',   category: 'トップス',  price: 8800,  color: '#e8e0d8', sizes: ['S','M','L','XL'], description: '定番のオックスフォード生地を使用したシャツ。カジュアルにもビジネスにも合わせやすい一枚。' },
-  { id: 2,  name: 'ストレートデニム',          category: 'ボトムス',  price: 12800, color: '#c5d0dd', sizes: ['28','30','32','34'], description: 'クラシックなストレートシルエット。ヴィンテージウォッシュ加工で自然なムラ感を表現。' },
-  { id: 3,  name: 'ウールコート',              category: 'アウター',  price: 45000, color: '#d4cfc8', sizes: ['S','M','L'], description: 'イタリア産ウールを使用したチェスターコート。シーズンを問わず使える上品な一着。' },
-  { id: 4,  name: 'クルーネックニット',        category: 'トップス',  price: 9800,  color: '#e0d4c8', sizes: ['S','M','L','XL'], description: 'メリノウール100%のクルーネックニット。柔らかな肌触りと上品な艶感が特徴。' },
-  { id: 5,  name: 'チノパンツ',               category: 'ボトムス',  price: 8800,  color: '#d8d0b8', sizes: ['28','30','32','34'], description: 'テーパードシルエットのチノパンツ。程よいゆとりで快適な履き心地。' },
-  { id: 6,  name: 'リネンシャツ',             category: 'トップス',  price: 7800,  color: '#dde8e0', sizes: ['S','M','L','XL'], description: 'フレンチリネン100%の軽やかなシャツ。オーバーサイズで着るのが今季のトレンド。' },
-  { id: 7,  name: 'スウェットパーカー',        category: 'トップス',  price: 11800, color: '#d8d8d8', sizes: ['S','M','L','XL'], description: '裏毛素材を使用したヘビーウェイトパーカー。ドロップショルダーのリラックスシルエット。' },
-  { id: 8,  name: 'テーパードスラックス',      category: 'ボトムス',  price: 14800, color: '#c8ccd4', sizes: ['28','30','32','34'], description: 'ウール混のテーパードスラックス。センタープレスで凛とした印象に。' },
-  { id: 9,  name: 'ボーダーカットソー',        category: 'トップス',  price: 5800,  color: '#e8e0e8', sizes: ['S','M','L'], description: 'コンパクトなボーダーカットソー。コットン100%で一年中着回せる定番アイテム。' },
-  { id: 10, name: 'キャンバストートバッグ',    category: 'バッグ',    price: 4800,  color: '#e8e8d8', sizes: ['ONE SIZE'], description: '10oz コットンキャンバスを使用したA4対応トートバッグ。使い込むほどに味が出る。' },
+  { id: 1,  name: 'オックスフォードシャツ',   category: 'トップス',  price: 8800,  color: '#e8e0d8', image: 'https://placehold.co/400x533/e8e0d8/666?text=SHIRT',   sizes: ['S','M','L','XL'],     description: '定番のオックスフォード生地を使用したシャツ。カジュアルにもビジネスにも合わせやすい一枚。' },
+  { id: 2,  name: 'ストレートデニム',          category: 'ボトムス',  price: 12800, color: '#c5d0dd', image: 'https://placehold.co/400x533/c5d0dd/666?text=DENIM',   sizes: ['28','30','32','34'],   description: 'クラシックなストレートシルエット。ヴィンテージウォッシュ加工で自然なムラ感を表現。' },
+  { id: 3,  name: 'ウールコート',              category: 'アウター',  price: 45000, color: '#d4cfc8', image: 'https://placehold.co/400x533/d4cfc8/666?text=COAT',    sizes: ['S','M','L'],          description: 'イタリア産ウールを使用したチェスターコート。シーズンを問わず使える上品な一着。' },
+  { id: 4,  name: 'クルーネックニット',        category: 'トップス',  price: 9800,  color: '#e0d4c8', image: 'https://placehold.co/400x533/e0d4c8/666?text=KNIT',    sizes: ['S','M','L','XL'],     description: 'メリノウール100%のクルーネックニット。柔らかな肌触りと上品な艶感が特徴。' },
+  { id: 5,  name: 'チノパンツ',               category: 'ボトムス',  price: 8800,  color: '#d8d0b8', image: 'https://placehold.co/400x533/d8d0b8/666?text=CHINO',   sizes: ['28','30','32','34'],   description: 'テーパードシルエットのチノパンツ。程よいゆとりで快適な履き心地。' },
+  { id: 6,  name: 'リネンシャツ',             category: 'トップス',  price: 7800,  color: '#dde8e0', image: 'https://placehold.co/400x533/dde8e0/666?text=LINEN',   sizes: ['S','M','L','XL'],     description: 'フレンチリネン100%の軽やかなシャツ。オーバーサイズで着るのが今季のトレンド。' },
+  { id: 7,  name: 'スウェットパーカー',        category: 'トップス',  price: 11800, color: '#d8d8d8', image: 'https://placehold.co/400x533/d8d8d8/666?text=HOODIE',  sizes: ['S','M','L','XL'],     description: '裏毛素材を使用したヘビーウェイトパーカー。ドロップショルダーのリラックスシルエット。' },
+  { id: 8,  name: 'テーパードスラックス',      category: 'ボトムス',  price: 14800, color: '#c8ccd4', image: 'https://placehold.co/400x533/c8ccd4/666?text=SLACKS',  sizes: ['28','30','32','34'],   description: 'ウール混のテーパードスラックス。センタープレスで凛とした印象に。' },
+  { id: 9,  name: 'ボーダーカットソー',        category: 'トップス',  price: 5800,  color: '#e8e0e8', image: 'https://placehold.co/400x533/e8e0e8/666?text=BORDER',  sizes: ['S','M','L'],          description: 'コンパクトなボーダーカットソー。コットン100%で一年中着回せる定番アイテム。' },
+  { id: 10, name: 'キャンバストートバッグ',    category: 'バッグ',    price: 4800,  color: '#e8e8d8', image: 'https://placehold.co/400x533/e8e8d8/666?text=TOTE',    sizes: ['ONE SIZE'],           description: '10oz コットンキャンバスを使用したA4対応トートバッグ。使い込むほどに味が出る。' },
 ];
 
 // ============================================================
@@ -40,6 +40,7 @@ const Cart = {
         name: product.name,
         price: product.price,
         color: product.color,
+        image: product.image,
         size,
         quantity,
       });
@@ -159,8 +160,8 @@ function showToast(msg) {
 function productCardHTML(p, linkTo = 'product.html') {
   return `
     <a class="product-card" href="${linkTo}?id=${p.id}">
-      <div class="product-image" style="background:${p.color};">
-        <span class="product-image-label">${p.name}</span>
+      <div class="product-image">
+        <img src="${p.image}" alt="${p.name}" style="width:100%; height:100%; object-fit:cover;">
       </div>
       <div class="product-category">${p.category}</div>
       <div class="product-name">${p.name}</div>
