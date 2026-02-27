@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THANK YOU — SAMPLE STORE</title>
+  <!-- GTM を導入するときはここにスニペットを追加 -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">SAMPLE STORE</a>
+    <div class="nav-links">
+      <a href="products.html">PRODUCTS</a>
+      <a href="cart.html" class="cart-link">
+        CART <span id="cart-count" class="cart-badge">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Thanks -->
+<div class="thanks" id="thanks-content">
+  <!-- JS で挿入 -->
+</div>
+
+<!-- Footer -->
+<footer>© 2026 SAMPLE STORE — GA4 学習用ダミーサイト</footer>
+
+<script src="js/main.js"></script>
+<script>
+  const orderData = JSON.parse(localStorage.getItem('last_order') || 'null');
+
+  if (!orderData) {
+    // 注文データがない場合（直接アクセス等）
+    document.getElementById('thanks-content').innerHTML = `
+      <div class="thanks-icon">✓</div>
+      <h1>THANK YOU</h1>
+      <p>ご注文ありがとうございました。</p>
+      <br>
+      <a href="index.html" class="btn btn-outline">トップへ戻る</a>`;
+  } else {
+    const { cart, transactionId } = orderData;
+    const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+
+    // ============================================================
+    // purchase イベントを発火（最重要: 購入完了計測）
+    // ============================================================
+    trackPurchase(cart, transactionId);
+
+    // 注文サマリー HTML
+    const itemsSummary = cart.map(i =>
+      `<div>${i.name}（${i.size}）× ${i.quantity} — ${formatPrice(i.price * i.quantity)}</div>`
+    ).join('');
+
+    document.getElementById('thanks-content').innerHTML = `
+      <div class="thanks-icon">✓</div>
+      <h1>THANK YOU</h1>
+      <p>ご注文ありがとうございました。</p>
+      <p style="font-size:0.75rem; color:#aaa; margin-top:0.25rem;">注文ID: ${transactionId}</p>
+
+      <div class="thanks-order">
+        ${itemsSummary}
+        <div style="margin-top:1rem; padding-top:1rem; border-top:1px solid #ddd; font-weight:500; color:#333;">
+          合計: ${formatPrice(total)}
+        </div>
+      </div>
+
+      <a href="products.html" class="btn btn-outline">引き続きショッピング</a>`;
+
+    // 注文データをクリア（再読み込みで重複発火しないように）
+    localStorage.removeItem('last_order');
+  }
+</script>
+</body>
+</html>

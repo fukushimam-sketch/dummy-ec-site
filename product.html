@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRODUCT DETAIL — SAMPLE STORE</title>
+  <!-- GTM を導入するときはここにスニペットを追加 -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">SAMPLE STORE</a>
+    <div class="nav-links">
+      <a href="products.html">PRODUCTS</a>
+      <a href="cart.html" class="cart-link">
+        CART <span id="cart-count" class="cart-badge">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Product Detail -->
+<div class="container">
+  <div class="product-detail" id="detail">
+    <!-- JS で挿入 -->
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Footer -->
+<footer>© 2026 SAMPLE STORE — GA4 学習用ダミーサイト</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // URL パラメータから商品を取得
+  const id = parseInt(getParam('id'), 10);
+  const product = PRODUCTS.find(p => p.id === id);
+
+  if (!product) {
+    document.getElementById('detail').innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1;">
+        <h2>商品が見つかりません</h2>
+        <p>URLを確認してください。</p>
+        <a href="products.html" class="btn btn-primary">商品一覧へ</a>
+      </div>`;
+  } else {
+    // ページタイトル更新
+    document.title = product.name + ' — SAMPLE STORE';
+
+    // 商品詳細 HTML を挿入
+    document.getElementById('detail').innerHTML = `
+      <!-- 商品画像（プレースホルダー） -->
+      <div class="product-detail-image" style="background:${product.color};">
+        <span style="font-size:0.8rem; color:#666; text-align:center; padding:1rem;">${product.name}</span>
+      </div>
+
+      <!-- 商品情報 -->
+      <div class="product-detail-info">
+        <div class="product-detail-category">${product.category}</div>
+        <h1 class="product-detail-name">${product.name}</h1>
+        <div class="product-detail-price">${formatPrice(product.price)}<small style="font-size:0.7rem; margin-left:4px;">（税込）</small></div>
+        <p class="product-detail-desc">${product.description}</p>
+
+        <!-- サイズ選択 -->
+        <div class="size-label">SIZE</div>
+        <div class="size-options" id="size-options">
+          ${product.sizes.map(s => `
+            <button class="size-btn" data-size="${s}" onclick="selectSize('${s}')">${s}</button>
+          `).join('')}
+        </div>
+
+        <!-- カート追加ボタン -->
+        <button class="btn btn-primary btn-full" id="add-btn" onclick="addToCart()" disabled>
+          サイズを選択してください
+        </button>
+
+        <!-- 戻る -->
+        <div style="margin-top:1.5rem;">
+          <a href="products.html" style="font-size:0.75rem; color:#999; letter-spacing:0.05em;">
+            ← 商品一覧に戻る
+          </a>
+        </div>
+      </div>`;
+
+    // view_item を発火（ページロード時）
+    trackViewItem(product);
+  }
+
+  // ============================================================
+  // サイズ選択
+  // ============================================================
+  let selectedSize = null;
+
+  function selectSize(size) {
+    selectedSize = size;
+
+    // UI 更新
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.classList.toggle('selected', btn.dataset.size === size);
+    });
+
+    // カートボタンを有効化
+    const addBtn = document.getElementById('add-btn');
+    addBtn.disabled = false;
+    addBtn.textContent = 'カートに追加';
+  }
+
+  // ============================================================
+  // カートに追加
+  // ============================================================
+  function addToCart() {
+    if (!selectedSize) return;
+    Cart.add(product, selectedSize);
+    trackAddToCart(product, selectedSize); // GA4 イベント発火
+  }
+</script>
+</body>
+</html>

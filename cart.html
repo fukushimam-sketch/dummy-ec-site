@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CART — SAMPLE STORE</title>
+  <!-- GTM を導入するときはここにスニペットを追加 -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">SAMPLE STORE</a>
+    <div class="nav-links">
+      <a href="products.html">PRODUCTS</a>
+      <a href="cart.html" class="cart-link">
+        CART <span id="cart-count" class="cart-badge">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Cart -->
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title">CART</h1>
+  </div>
+
+  <div id="cart-content">
+    <!-- JS で挿入 -->
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Footer -->
+<footer>© 2026 SAMPLE STORE — GA4 学習用ダミーサイト</footer>
+
+<script src="js/main.js"></script>
+<script>
+  function renderCart() {
+    const items = Cart.get();
+    const content = document.getElementById('cart-content');
+
+    if (items.length === 0) {
+      content.innerHTML = `
+        <div class="empty-state">
+          <h2>カートは空です</h2>
+          <p>商品を追加してください。</p>
+          <a href="products.html" class="btn btn-primary">商品一覧へ</a>
+        </div>`;
+      return;
+    }
+
+    const itemsHTML = items.map(item => `
+      <div class="cart-item">
+        <!-- 商品画像 -->
+        <div class="cart-item-image" style="background:${item.color};">
+          ${item.name}
+        </div>
+
+        <!-- 商品情報 -->
+        <div>
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-size">SIZE: ${item.size}</div>
+          <div class="cart-item-qty">QTY: ${item.quantity}</div>
+        </div>
+
+        <!-- 金額・削除 -->
+        <div class="cart-item-right">
+          <div class="cart-item-price">${formatPrice(item.price * item.quantity)}</div>
+          <button class="cart-item-remove"
+            onclick="removeItem(${item.productId}, '${item.size}')">削除</button>
+        </div>
+      </div>`).join('');
+
+    const total = Cart.total();
+
+    content.innerHTML = `
+      ${itemsHTML}
+      <div class="cart-summary">
+        <div class="cart-total">
+          <span class="cart-total-label">TOTAL</span>
+          <span>${formatPrice(total)}<small style="font-size:0.7rem; margin-left:4px;">（税込）</small></span>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="checkout()">
+          購入手続きへ
+        </button>
+        <div style="text-align:center; margin-top:1rem;">
+          <a href="products.html" style="font-size:0.75rem; color:#999; letter-spacing:0.05em;">
+            ← 買い物を続ける
+          </a>
+        </div>
+      </div>`;
+  }
+
+  function removeItem(productId, size) {
+    Cart.remove(productId, size);
+    renderCart();
+  }
+
+  function checkout() {
+    const cart = Cart.get();
+    if (cart.length === 0) return;
+
+    // 注文情報を保存してサンクスページへ
+    const transactionId = 'TXN-' + Date.now();
+    localStorage.setItem('last_order', JSON.stringify({ cart, transactionId }));
+
+    Cart.clear();
+    window.location.href = 'thanks.html';
+  }
+
+  // 初期描画
+  renderCart();
+</script>
+</body>
+</html>

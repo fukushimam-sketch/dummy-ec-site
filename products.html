@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRODUCTS — SAMPLE STORE</title>
+  <!-- GTM を導入するときはここにスニペットを追加 -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">SAMPLE STORE</a>
+    <div class="nav-links">
+      <a href="products.html">PRODUCTS</a>
+      <a href="cart.html" class="cart-link">
+        CART <span id="cart-count" class="cart-badge">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title">ALL PRODUCTS</h1>
+  </div>
+
+  <!-- Category Filter -->
+  <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2rem;" id="filter-bar">
+    <button class="btn btn-primary" data-cat="ALL" onclick="filterProducts('ALL')">ALL</button>
+    <button class="btn btn-outline" data-cat="トップス" onclick="filterProducts('トップス')">TOPS</button>
+    <button class="btn btn-outline" data-cat="ボトムス" onclick="filterProducts('ボトムス')">BOTTOMS</button>
+    <button class="btn btn-outline" data-cat="アウター" onclick="filterProducts('アウター')">OUTER</button>
+    <button class="btn btn-outline" data-cat="バッグ" onclick="filterProducts('バッグ')">BAG</button>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="product-grid" id="product-grid">
+    <!-- JS で挿入 -->
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Footer -->
+<footer>© 2026 SAMPLE STORE — GA4 学習用ダミーサイト</footer>
+
+<script src="js/main.js"></script>
+<script>
+  let currentCategory = 'ALL';
+
+  function renderGrid(products) {
+    document.getElementById('product-grid').innerHTML =
+      products.map(p => productCardHTML(p)).join('');
+  }
+
+  function filterProducts(cat) {
+    currentCategory = cat;
+
+    // ボタンの見た目を切り替え
+    document.querySelectorAll('#filter-bar button').forEach(btn => {
+      const isActive = btn.dataset.cat === cat;
+      btn.className = isActive ? 'btn btn-primary' : 'btn btn-outline';
+    });
+
+    const filtered = cat === 'ALL' ? PRODUCTS : PRODUCTS.filter(p => p.category === cat);
+    renderGrid(filtered);
+  }
+
+  // 初期表示
+  renderGrid(PRODUCTS);
+</script>
+</body>
+</html>

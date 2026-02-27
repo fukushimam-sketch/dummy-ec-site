@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMPLE STORE</title>
+  <!-- GTM を導入するときはここにスニペットを追加 -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">SAMPLE STORE</a>
+    <div class="nav-links">
+      <a href="products.html">PRODUCTS</a>
+      <a href="cart.html" class="cart-link">
+        CART <span id="cart-count" class="cart-badge">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>MINIMAL DAILY</h1>
+    <p>SELECT ITEMS FOR EVERYDAY STYLE</p>
+    <a href="products.html" class="btn btn-primary">SHOP NOW</a>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">NEW ARRIVALS</h2>
+      <a href="products.html" class="section-link">VIEW ALL</a>
+    </div>
+    <div class="product-grid" id="featured-grid">
+      <!-- JS で挿入 -->
+    </div>
+  </div>
+</section>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Footer -->
+<footer>© 2026 SAMPLE STORE — GA4 学習用ダミーサイト</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // トップページ: 先頭4件を表示
+  document.getElementById('featured-grid').innerHTML =
+    PRODUCTS.slice(0, 4).map(p => productCardHTML(p)).join('');
+</script>
+</body>
+</html>
